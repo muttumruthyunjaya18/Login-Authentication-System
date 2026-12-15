@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <title>Sign in | SecureSpace</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body class="auth-page">
+<main class="auth-layout">
+    <section class="brand-panel" aria-label="SecureSpace introduction">
+        <a class="brand" th:href="@{/login}">
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span>SecureSpace</span>
+        </a>
+        <div class="brand-copy">
+            <p class="eyebrow">YOUR SPACE, PROTECTED</p>
+            <h1>Simple access.<br>Stronger security.</h1>
+            <p>Sign in to continue to your personal dashboard.</p>
+        </div>
+        <div class="brand-footer">A student-built authentication project</div>
+    </section>
+
+    <section class="form-panel">
+        <div class="form-card">
+            <p class="eyebrow accent">WELCOME BACK</p>
+            <h2>Sign in to your account</h2>
+            <p class="form-intro">Enter your username or email and password.</p>
+
+            <div class="notice notice-success" role="status" th:if="${param.registered}">
+                Your account is ready. You can sign in now.
+            </div>
+            <div class="notice notice-success" role="status" th:if="${param.logout}">
+                You have been signed out.
+            </div>
+            <div class="notice notice-error" role="alert" th:if="${param.error}">
+                Sign-in failed. Check your username/email and password.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="field">
+                    <label for="identifier">Username or email</label>
+                    <input id="identifier" name="identifier" type="text"
+                           autocomplete="username" maxlength="190" required autofocus>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" required>
+                        <button class="password-toggle" type="button"
+                                data-password-toggle="password" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <button class="button button-primary button-full" type="submit">Sign in</button>
+            </form>
+
+            <p class="form-switch">New here? <a th:href="@{/register}">Create an account</a></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>
